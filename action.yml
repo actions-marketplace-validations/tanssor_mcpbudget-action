@@ -1,0 +1,28 @@
+name: "MCPBudget — MCP Schema & Context-Bloat Gate"
+description: "Audit MCP tools/list JSON in CI for token bloat, estimated monthly LLM input spend, schema hygiene, and static tool-poisoning checks."
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  file:
+    description: "Path to MCP tools/list JSON file"
+    required: true
+  token_budget:
+    description: "Maximum allowed tool-schema tokens before failing CI"
+    required: false
+    default: "15000"
+  monthly_turns:
+    description: "Estimated monthly agent turns for cost projection"
+    required: false
+    default: "100000"
+  fail_on_errors:
+    description: "Fail CI if critical security/hygiene errors are detected"
+    required: false
+    default: "true"
+  endpoint:
+    description: "MCPBudget API endpoint"
+    required: false
+    default: "https://mcpbudget.tanssor.com/api/analyze"
+runs:
+  using: "node20"
+  main: "index.mjs"
