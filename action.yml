@@ -1,5 +1,5 @@
 name: "MCPBudget — MCP Schema & Context-Bloat Gate"
-description: "Audit MCP tools/list JSON in CI for token bloat, estimated monthly LLM input spend, schema hygiene, and static tool-poisoning checks."
+description: "Audit MCP tools/list JSON for token bloat, estimated LLM spend, and static tool-poisoning checks."
 branding:
   icon: "shield"
   color: "blue"
